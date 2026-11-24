@@ -275,18 +275,14 @@ impl<CS: PrivateCipherSuite> Server<CS> {
 #[cfg(test)]
 mod tests {
     use crate::common::private::PrivateCipherSuite;
-    use p384::NistP384;
-    use voprf::{Group, Ristretto255};
+    use voprf::Group;
 
     #[test]
     fn key_serialization() {
-        // P384
-        let pk = p384::NistP384::base_elem();
-        key_serialization_cs::<NistP384>(pk);
-
-        // Ristretto255
-        let pk = Ristretto255::base_elem();
-        key_serialization_cs::<Ristretto255>(pk);
+        #[cfg(feature = "p384")]
+        key_serialization_cs::<p384::NistP384>(p384::NistP384::base_elem());
+        #[cfg(feature = "ristretto255")]
+        key_serialization_cs::<voprf::Ristretto255>(voprf::Ristretto255::base_elem());
     }
 
     #[cfg(test)]
