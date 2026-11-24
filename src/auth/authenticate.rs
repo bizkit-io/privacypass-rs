@@ -368,6 +368,7 @@ fn parser_test() {
     );
 }
 
+#[cfg(feature = "ristretto255")]
 #[test]
 fn builder_parser_test() {
     use crate::common::private::{deserialize_public_key, serialize_public_key};
