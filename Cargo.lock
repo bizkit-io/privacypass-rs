@@ -1401,8 +1401,7 @@ checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
 [[package]]
 name = "voprf-ng"
 version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d855643506df106f7a8e60dcf9b9d76633cca39afac3aa6ecea69fae4432f99e"
+source = "git+ssh://git@github.com/agdolla/voprf-ng.git?branch=mul-base#cb5d236c8bcdbe908927351670917eabdcf21209"
 dependencies = [
  "curve25519-dalek",
  "derive-where",

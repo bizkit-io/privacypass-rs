@@ -24,7 +24,8 @@ sha2 = "0.11.0"
 subtle = "2"
 thiserror = "2"
 tls_codec = { version = "0.5.0", features = ["std", "derive"] }
-voprf = { package = "voprf-ng", version = "=0.6.0", default-features = false, features = ["serde"] }
+# The fork multiplies the base point with the precomputed tables, see its mul-base branch.
+voprf = { package = "voprf-ng", git = "ssh://git@github.com/agdolla/voprf-ng.git", branch = "mul-base", default-features = false, features = ["serde"] }
 p384 = { version = "0.14.0", default-features = false, features = ["oprf"], optional = true }
 blind-rsa-signatures = { version = "0.18", optional = true }
 http = "1"
