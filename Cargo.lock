@@ -1401,7 +1401,7 @@ checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
 [[package]]
 name = "voprf-ng"
 version = "0.6.0"
-source = "git+ssh://git@github.com/agdolla/voprf-ng.git?branch=mul-base#cb5d236c8bcdbe908927351670917eabdcf21209"
+source = "git+ssh://git@github.com/agdolla/voprf-ng.git?branch=mul-base#e6a9850f59db2af5d7bdf1233afe85b5bb44d52a"
 dependencies = [
  "curve25519-dalek",
  "derive-where",
