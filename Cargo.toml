@@ -24,8 +24,8 @@ sha2 = "0.11.0"
 subtle = "2"
 thiserror = "2"
 tls_codec = { version = "0.5.0", features = ["std", "derive"] }
-# The fork multiplies the base point with the precomputed tables, see its mul-base branch.
-voprf = { package = "voprf-ng", git = "ssh://git@github.com/agdolla/voprf-ng.git", branch = "mul-base", default-features = false, features = ["serde"] }
+# The fork multiplies the base point with the precomputed tables.
+voprf = { package = "voprf-ng", git = "ssh://git@github.com/bizkit-io/voprf-ng.git", branch = "bizkit", default-features = false, features = ["serde"] }
 p384 = { version = "0.14.0", default-features = false, features = ["oprf"], optional = true }
 blind-rsa-signatures = { version = "0.18", optional = true }
 http = "1"
@@ -56,3 +56,12 @@ serde_json = "1.0"
 [[bench]]
 name = "benchmark"
 harness = false
+
+# Our p384 fork multiplies points with BoringSSL's nistz assembly. It builds on elliptic-curves
+# master, so the crates it shares with voprf-ng come from the same branch.
+[patch.crates-io]
+hash2curve = { git = "https://github.com/bizkit-io/elliptic-curves.git", branch = "nistz-backend" }
+p384 = { git = "https://github.com/bizkit-io/elliptic-curves.git", branch = "nistz-backend" }
+primefield = { git = "https://github.com/bizkit-io/elliptic-curves.git", branch = "nistz-backend" }
+primeorder = { git = "https://github.com/bizkit-io/elliptic-curves.git", branch = "nistz-backend" }
+wnaf = { git = "https://github.com/bizkit-io/elliptic-curves.git", branch = "nistz-backend" }
