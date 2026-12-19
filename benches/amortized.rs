@@ -94,33 +94,36 @@ pub fn flow<CS: PrivateCipherSuite>(c: &mut Criterion) {
         },
     );
 
-    // Issue token response
-    c.bench_function(
-        &format!("AMORTIZED SERVER ({id}): Issue token response for {NR} tokens"),
-        move |b| {
-            b.to_async(FuturesExecutor).iter_with_setup(
-                || {
-                    let key_store = MemoryKeyStoreVoprf::<CS>::default();
-                    let server = Server::new();
-                    let rt = Runtime::new().unwrap();
-                    let public_key =
-                        rt.block_on(async { server.create_keypair(&key_store).await.unwrap() });
-                    let challenge = TokenChallenge::new(
-                        CS::token_type(),
-                        "example.com",
-                        None,
-                        &["example.com".to_string()],
-                    );
-                    let (token_request, _token_state) =
-                        AmortizedBatchTokenRequest::new(public_key, &challenge, NR).unwrap();
-                    (key_store, server, token_request)
-                },
-                |(key_store, server, token_request)| {
-                    issue_amortized_token_response(key_store, server, token_request)
-                },
-            );
-        },
-    );
+    // Issue token response, also for the batch size of the Bizkit server
+    for batch_size in [25, NR] {
+        c.bench_function(
+            &format!("AMORTIZED SERVER ({id}): Issue token response for {batch_size} tokens"),
+            move |b| {
+                b.to_async(FuturesExecutor).iter_with_setup(
+                    || {
+                        let key_store = MemoryKeyStoreVoprf::<CS>::default();
+                        let server = Server::new();
+                        let rt = Runtime::new().unwrap();
+                        let public_key =
+                            rt.block_on(async { server.create_keypair(&key_store).await.unwrap() });
+                        let challenge = TokenChallenge::new(
+                            CS::token_type(),
+                            "example.com",
+                            None,
+                            &["example.com".to_string()],
+                        );
+                        let (token_request, _token_state) =
+                            AmortizedBatchTokenRequest::new(public_key, &challenge, batch_size)
+                                .unwrap();
+                        (key_store, server, token_request)
+                    },
+                    |(key_store, server, token_request)| {
+                        issue_amortized_token_response(key_store, server, token_request)
+                    },
+                );
+            },
+        );
+    }
 
     // Issue token
     c.bench_function(

@@ -25,8 +25,9 @@ subtle = "2"
 thiserror = "2"
 tls_codec = { version = "0.5.0", features = ["std", "derive"] }
 # The fork multiplies the base point with the precomputed tables.
-voprf = { package = "voprf-ng", git = "ssh://git@github.com/bizkit-io/voprf-ng.git", branch = "bizkit", default-features = false, features = ["serde"] }
-p384 = { version = "0.14.0", default-features = false, features = ["oprf"], optional = true }
+voprf = { package = "voprf-ng", git = "ssh://git@github.com/bizkit-io/voprf-ng.git", branch = "bizkit", default-features = false, features = ["alloc", "serde"] }
+# alloc enables the multi-scalar multiplication that batch issuance uses.
+p384 = { version = "0.14.0", default-features = false, features = ["alloc", "oprf"], optional = true }
 blind-rsa-signatures = { version = "0.18", optional = true }
 http = "1"
 typenum = "1"

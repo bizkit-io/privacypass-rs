@@ -6,7 +6,10 @@ use rand::{TryRng, rngs::SysRng};
 use sha2::digest::OutputSizeUser;
 use subtle::ConstantTimeEq;
 use typenum::Unsigned;
-use voprf::{BlindedElement, Group, Result, VoprfServer, VoprfServerBatchEvaluateFinishResult};
+use voprf::{
+    BlindedElement, EvaluationElement, Group, Result, VoprfServer,
+    VoprfServerBatchEvaluateFinishResult,
+};
 
 use crate::{
     COLLISION_AVOIDANCE_ATTEMPTS, DEFAULT_MAX_BATCH_SIZE, NonceStore, TokenInput,
@@ -162,10 +165,12 @@ impl<CS: PrivateCipherSuite> Server<CS> {
             .inspect_err(|e| warn!(error:% = e; "Failed to batch evaluate blinded elements"))
             .map_err(|source| IssueTokenResponseError::BlindEvaluationFailed { source })?;
 
-        let evaluated_elements = messages
+        let messages: Vec<_> = messages.collect();
+        let evaluated_elements = EvaluationElement::serialize_batch(&messages)
+            .iter()
             .map(|m| super::EvaluatedElement {
                 _marker: std::marker::PhantomData,
-                evaluated_element: m.serialize().to_vec(),
+                evaluated_element: m.to_vec(),
             })
             .collect();
         let evaluated_proof = proof.serialize().to_vec();

@@ -464,6 +464,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "ecdsa"
+version = "0.17.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b31635845eb6b8be1cc614f7362b617641f5cac177e88da15cc759461c832d53"
+dependencies = [
+ "der",
+ "elliptic-curve",
+ "signature",
+ "spki",
+ "zeroize",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -482,6 +495,7 @@ dependencies = [
  "ff",
  "group",
  "hybrid-array",
+ "pkcs8",
  "rand_core",
  "sec1",
  "subtle",
@@ -807,6 +821,7 @@ source = "git+https://github.com/bizkit-io/elliptic-curves.git?branch=nistz-back
 dependencies = [
  "cc",
  "cpufeatures",
+ "ecdsa",
  "elliptic-curve",
  "fiat-crypto",
  "hash2curve",
@@ -931,6 +946,7 @@ source = "git+https://github.com/bizkit-io/elliptic-curves.git?branch=nistz-back
 dependencies = [
  "elliptic-curve",
  "primefield",
+ "serdect",
  "wnaf",
 ]
 
@@ -1399,7 +1415,7 @@ checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
 [[package]]
 name = "voprf-ng"
 version = "0.6.0"
-source = "git+ssh://git@github.com/bizkit-io/voprf-ng.git?branch=bizkit#5f4aee4750952e0e0ade067550b5e8e5b51e1b35"
+source = "git+ssh://git@github.com/bizkit-io/voprf-ng.git?branch=bizkit#34b885db6f9a3e03eb7a92deb9c0081d0a51dd40"
 dependencies = [
  "curve25519-dalek",
  "derive-where",
